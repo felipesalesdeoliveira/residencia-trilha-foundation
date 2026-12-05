@@ -15,6 +15,7 @@ site/.env.production.local
 *.tfstate
 *.tfstate.*
 *.tfplan
+plan.out
 *.tfvars
 *.tfvars.json
 *.tfbackend
