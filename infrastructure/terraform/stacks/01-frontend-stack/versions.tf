@@ -18,6 +18,6 @@ provider "aws" {
   allowed_account_ids = [var.aws_account]
 
   default_tags {
-    tags = local.common_tags
+    tags = var.tags
   }
 }

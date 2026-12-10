@@ -5,11 +5,11 @@
 # Inclua use_lockfile = true para bloquear operações concorrentes no state.
 terraform {
   backend "s3" {
-    bucket              = "residencia-foundation-tfstate-1a2s3d4f"
+    bucket              = "residencia-remote-backend-fso-cloud-nonprod"
     key                 = "residencia-foundation/01-frontend-stack.tfstate"
     region              = "us-east-1"
-    profile             = "default"
-    allowed_account_ids = ["692631066365"]
+    profile             = "fso-nonprod-admin"
+    allowed_account_ids = ["934364945567"]
     encrypt             = true
     use_lockfile        = true
   }

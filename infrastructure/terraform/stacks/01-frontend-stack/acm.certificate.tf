@@ -1,7 +1,7 @@
-# Implemente aws_acm_certificate.frontend conforme o roteiro.
+# Implemente aws_acm_certificate.this conforme o roteiro.
 # Use o provider AWS padrão em us-east-1, sem aliases.
 # Preencha <YOUR_DOMAIN> com um subdomínio novo da zona do laboratório.
-resource "aws_acm_certificate" "frontend" {
+resource "aws_acm_certificate" "this" {
   domain_name       = var.frontend_domain
   validation_method = "DNS"
 

@@ -2,15 +2,15 @@
 # frontend_s3_bucket_id, frontend_cloudfront_distribution_id,
 # frontend_cloudfront_distribution_domain_name, frontend_url e public_route53_zone_id.
 output "frontend_s3_bucket_id" {
-  value = aws_s3_bucket.frontend.id
+  value = aws_s3_bucket.this.id
 }
 
 output "frontend_cloudfront_distribution_id" {
-  value = aws_cloudfront_distribution.frontend.id
+  value = aws_cloudfront_distribution.this.id
 }
 
 output "frontend_cloudfront_distribution_domain_name" {
-  value = aws_cloudfront_distribution.frontend.domain_name
+  value = aws_cloudfront_distribution.this.domain_name
 }
 
 output "frontend_url" {
@@ -18,5 +18,5 @@ output "frontend_url" {
 }
 
 output "public_route53_zone_id" {
-  value = data.aws_route53_zone.public.zone_id
+  value = data.aws_route53_zone.this.zone_id
 }

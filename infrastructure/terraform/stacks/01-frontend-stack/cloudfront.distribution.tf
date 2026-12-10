@@ -1,7 +1,7 @@
-# Implemente aws_cloudfront_distribution.frontend conforme o roteiro.
+# Implemente aws_cloudfront_distribution.this conforme o roteiro.
 # Use origem REST S3, OAC, HTTPS, index.html e fallback de SPA.
 # O domínio customizado usa o certificado validado do acm.validation.tf.
-resource "aws_cloudfront_distribution" "frontend" {
+resource "aws_cloudfront_distribution" "this" {
   enabled             = true
   is_ipv6_enabled     = true
   comment             = "residencia-sprint5"
@@ -10,9 +10,9 @@ resource "aws_cloudfront_distribution" "frontend" {
   aliases             = [var.frontend_domain]
 
   origin {
-    domain_name              = aws_s3_bucket.frontend.bucket_regional_domain_name
+    domain_name              = aws_s3_bucket.this.bucket_regional_domain_name
     origin_id                = "frontend-s3"
-    origin_access_control_id = aws_cloudfront_origin_access_control.frontend.id
+    origin_access_control_id = aws_cloudfront_origin_access_control.this.id
   }
 
   default_cache_behavior {
@@ -41,7 +41,7 @@ resource "aws_cloudfront_distribution" "frontend" {
   }
 
   viewer_certificate {
-    acm_certificate_arn      = aws_acm_certificate_validation.frontend.certificate_arn
+    acm_certificate_arn      = aws_acm_certificate_validation.this.certificate_arn
     ssl_support_method       = "sni-only"
     minimum_protocol_version = "TLSv1.2_2021"
   }
