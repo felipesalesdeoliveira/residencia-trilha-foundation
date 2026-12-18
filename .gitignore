@@ -19,3 +19,4 @@ plan.out
 *.tfvars
 *.tfvars.json
 *.tfbackend
+infrastructure/terraform/access/*.local.json
