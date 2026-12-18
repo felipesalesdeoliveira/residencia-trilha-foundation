@@ -1,0 +1,27 @@
+[mcp_servers.terraform-registry]
+command = "docker"
+args = [
+  "run",
+  "--rm",
+  "-i",
+  "hashicorp/terraform-mcp-server",
+  "stdio",
+  "--toolsets=registry"
+]
+startup_timeout_sec = 60
+
+[mcp_servers.aws-mcp]
+command = "uvx"
+args = [
+  "mcp-proxy-for-aws-cli@latest",
+  "https://aws-mcp.us-east-1.api.aws/mcp",
+  "--metadata",
+  "AWS_REGION=us-east-1"
+]
+env = {
+  AWS_PROFILE = "fso-nonprod-residenciabackendprovisioner"
+}
+startup_timeout_sec = 60
+
+[mcp_servers.aws-mcp.tools.aws___run_script]
+approval_mode = "approve"
