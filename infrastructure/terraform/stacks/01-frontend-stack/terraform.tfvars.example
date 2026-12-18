@@ -1,0 +1,7 @@
+aws_account = "123456789012"
+
+tags = {
+  Project   = "residencia-trilha-foundation"
+  ManagedBy = "terraform"
+  Owner     = "seu-identificador"
+}

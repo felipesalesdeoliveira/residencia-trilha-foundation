@@ -3,13 +3,17 @@
 variable "aws_account" {
   description = "Conta AWS da Residência."
   type        = string
-  default     = "934364945567"
+
+  validation {
+    condition     = can(regex("^[0-9]{12}$", var.aws_account))
+    error_message = "aws_account deve conter os 12 dígitos da conta NonProd autorizada."
+  }
 }
 
 variable "aws_profile" {
   description = "Profile AWS usado na Residência."
   type        = string
-  default     = "fso-nonprod-admin"
+  default     = "fso-nonprod-residenciafrontendprovisioner"
 }
 variable "region" {
   description = "Região AWS para provisionamento dos recursos."
@@ -44,9 +48,14 @@ variable "route53_zone_name" {
 variable "tags" {
   description = "A map of tags to apply to resources"
   type        = map(string)
-  default = {
-    "Project"   = "residencia-trilha-foundation"
-    "ManagedBy" = "terraform"
-    "Owner"     = "felipe"
+
+  validation {
+    condition = length(var.tags) == 3 && try(
+      var.tags.Project == "residencia-trilha-foundation" &&
+      var.tags.ManagedBy == "terraform" &&
+      length(trimspace(var.tags.Owner)) > 0,
+      false,
+    )
+    error_message = "tags deve conter Project, ManagedBy e um Owner não vazio."
   }
 }
