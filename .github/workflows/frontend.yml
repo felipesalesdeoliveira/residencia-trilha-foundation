@@ -5,6 +5,8 @@ name: Frontend
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -68,8 +70,7 @@ jobs:
     name: Deploy
     needs: build
     # A execução manual também deve selecionar a main, conforme a trust policy.
-    if: github.ref == 'refs/heads/main'
-    environment: production
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:

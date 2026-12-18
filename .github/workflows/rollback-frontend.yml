@@ -19,7 +19,6 @@ jobs:
   rollback:
     name: Restaurar artefato aprovado
     if: github.ref == 'refs/heads/main'
-    environment: production
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
